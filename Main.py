@@ -46,7 +46,7 @@ class HeatTransfer(QWidget):
 
         self.body1 = QLabel()
         self.body1.setObjectName("body1")
-        self.body1.setFixedSize(70, 80)
+        self.body1.setFixedSize(70, 130)
         self.body1.setStyleSheet(
             "background-color: red; border: 1px solid black; border-radius: 8px;"
         )
@@ -77,7 +77,7 @@ class HeatTransfer(QWidget):
 
         self.body2 = QLabel()
         self.body2.setObjectName("body2")
-        self.body2.setFixedSize(70, 80)
+        self.body2.setFixedSize(70, 130)
         self.body2.setStyleSheet(
             "background-color: black; border: 1px solid black; border-radius: 8px;"
         )
