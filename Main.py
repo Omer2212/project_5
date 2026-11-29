@@ -195,6 +195,13 @@ class HeatTransfer(QWidget):
         capLabel2.setObjectName("capLabel2")
         infoLayout.addWidget(capLabel2, 2, 4)
 
+        self.export_button = QPushButton("Export")
+        self.export_button.setObjectName("export_button")
+        self.export_button.setFixedSize(80, 30)
+        infoLayout.addWidget(
+            self.export_button, 3, 2, Qt.AlignmentFlag.AlignCenter
+        )
+
 def main():
     app = QApplication(sys.argv)
     window = HeatTransfer()
