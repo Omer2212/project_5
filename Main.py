@@ -275,8 +275,28 @@ class HeatTransfer(QWidget):
             self.start_button.setText("Start")
 
     def timer_method(self):
-        
-        pass
+        sigma = self.conductivity.value()
+        T1 = self.b1.temperature
+        T2 = self.b2.temperature
+
+        I1 = sigma * (T2 - T1)
+        I2 = sigma * (T1 - T2)
+
+        Q1 = I1 * self.dt
+        Q2 = I2 * self.dt
+
+        T1 = self.b1.add_heat(Q1)
+        T2 = self.b2.add_heat(Q2)
+
+        self.slider1.setValue(round(T1))
+        self.slider2.setValue(round(T2))
+        self.temp1.setValue(T1)
+        self.temp2.setValue(T2)
+
+        self.counter += 1
+        self.time_history.append(self.counter * self.dt)
+        self.t1_history.append(T1)
+        self.t2_history.append(T2)
 
 def main():
     app = QApplication(sys.argv)
