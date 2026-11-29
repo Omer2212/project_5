@@ -36,6 +36,8 @@ class HeatTransfer(QWidget):
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.timer_method)
 
+        self.graph_window = GraphWindow(self)
+
         self.setupUI()
 
     def setupUI(self):
@@ -232,8 +234,10 @@ class HeatTransfer(QWidget):
         )
 
     def open_graphs(self):
-        self.graph_window = GraphWindow(self)
         self.graph_window.show()
+
+    def closeEvent(self, event):
+        self.graph_window.close()
 
     def open_about(self):
         self.about_window = AboutWindow()

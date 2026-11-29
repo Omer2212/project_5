@@ -14,7 +14,7 @@ from PySide6.QtWidgets import (
 
 
 class GraphWindow(QWidget):
-    def __init__(self, main_window):
+    def __init__(self, main_window=None):
         super().__init__()
         self.main_window = main_window
         self.setObjectName("graphWindow")
