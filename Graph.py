@@ -47,6 +47,15 @@ class GraphWindow(QWidget):
         buttonLayout = QHBoxLayout()
         buttonLayout.setObjectName("buttonLayout")
         self.mainLayout.addLayout(buttonLayout)
+        
+        self.body_label = QLabel("Body:")
+        self.body_label.setStyleSheet("color: white;")
+        buttonLayout.addWidget(self.body_label)
+
+        self.body_select = QComboBox()
+        self.body_select.setObjectName("bodySelect")
+        self.body_select.addItems(["Body 1", "Body 2", "Both"])
+        buttonLayout.addWidget(self.body_select)
 
         self.draw_button = QPushButton("Draw")
         self.draw_button.setObjectName("drawButton")
