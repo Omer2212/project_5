@@ -1,5 +1,5 @@
 import sys
-
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtCore import QTimer, Qt
 from PySide6.QtWidgets import (
     QApplication,
@@ -30,7 +30,12 @@ class HeatTransfer(QWidget):
         self.t1_history = []
         self.t2_history = []
 
-
+        self.b1 = Body(1, 1, 0)
+        self.b2 = Body(1, 1, 0)
+        self.dt = 0.01
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self.timer_method)
+        
         self.setupUI()
 
     def setupUI(self):
@@ -234,12 +239,23 @@ class HeatTransfer(QWidget):
         self.about_window.show()
 
     def left_temperature_changed(self):
-        
-        pass
+        value = self.slider1.value()
+        self.temp1.setValue(value)
+        red = int(value * 255 / 200)
+        self.body1.setStyleSheet(
+            f"background-color: rgb({red}, 0, 0); border: 1px solid black; border-radius: 8px;")
+
+    def left_temperature_changed(self):
+        value = self.slider1.value()
+        self.temp1.setValue(value)
+        red = int(value * 255 / 200)
+        self.body1.setStyleSheet(f"background-color: rgb({red}, 0, 0); border: 1px solid black; border-radius: 8px;")
 
     def right_temperature_changed(self):
-        
-        pass
+        value = self.slider2.value()
+        self.temp2.setValue(value)
+        red = int(value * 255 / 200)
+        self.body2.setStyleSheet(f"background-color: rgb({red}, 0, 0); border: 1px solid black; border-radius: 8px;")
 
     def start_stop_button_method(self):
         
