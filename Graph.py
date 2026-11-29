@@ -3,7 +3,14 @@ import sys
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
 from matplotlib.figure import Figure
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QApplication, QLabel, QVBoxLayout, QWidget
+from PySide6.QtWidgets import (
+    QApplication,
+    QHBoxLayout,
+    QLabel,
+    QPushButton,
+    QVBoxLayout,
+    QWidget,
+)
 
 
 class GraphWindow(QWidget):
@@ -49,6 +56,39 @@ class GraphWindow(QWidget):
             text.set_color("white")
 
         self.mainLayout.addWidget(self.canvas)
+
+        buttonLayout = QHBoxLayout()
+        buttonLayout.setObjectName("buttonLayout")
+        self.mainLayout.addLayout(buttonLayout)
+
+        self.draw_button = QPushButton("Draw")
+        self.draw_button.setObjectName("drawButton")
+        self.draw_button.setEnabled(self.main_window is not None)
+        self.draw_button.clicked.connect(self.draw_graphs)
+        buttonLayout.addWidget(self.draw_button)
+
+        self.clear_button = QPushButton("Clear")
+        self.clear_button.setObjectName("clearButton")
+        self.clear_button.clicked.connect(self.clear_graphs)
+        buttonLayout.addWidget(self.clear_button)
+
+    def draw_graphs(self):
+        self.line1.set_data(
+            self.main_window.time_history, self.main_window.t1_history
+        )
+        self.line2.set_data(
+            self.main_window.time_history, self.main_window.t2_history
+        )
+        self.ax.relim()
+        self.ax.autoscale_view()
+        self.canvas.draw_idle()
+
+    def clear_graphs(self):
+        self.line1.set_data([], [])
+        self.line2.set_data([], [])
+        self.ax.relim()
+        self.ax.autoscale_view()
+        self.canvas.draw_idle()
 
 
 if __name__ == "__main__":
