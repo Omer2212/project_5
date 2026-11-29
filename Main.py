@@ -3,7 +3,9 @@ import sys
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QApplication,
+    QAbstractSpinBox,
     QDoubleSpinBox,
+    QGridLayout,
     QHBoxLayout,
     QLabel,
     QSlider,
@@ -81,6 +83,89 @@ class HeatTransfer(QWidget):
         self.slider2.setRange(0, 1000)
         self.slider2.setValue(0)
         topLayout.addWidget(self.slider2)
+
+        infoLayout = QGridLayout()
+        infoLayout.setObjectName("infoLayout")
+        infoLayout.setColumnStretch(2, 1)
+        self.mainLayout.addLayout(infoLayout)
+
+        tempLabel1 = QLabel("Temp.")
+        tempLabel1.setObjectName("tempLabel1")
+        infoLayout.addWidget(tempLabel1, 0, 0)
+
+        self.temp1 = QDoubleSpinBox()
+        self.temp1.setObjectName("temp1")
+        self.temp1.setReadOnly(True)
+        self.temp1.setButtonSymbols(QAbstractSpinBox.ButtonSymbols.NoButtons)
+        self.temp1.setStyleSheet("background-color: lightgray; color: black;")
+        self.temp1.setDecimals(1)
+        self.temp1.setRange(0, 1000)
+        self.temp1.setValue(200)
+        self.temp1.setSuffix(" °C")
+        infoLayout.addWidget(self.temp1, 0, 1)
+
+        self.temp2 = QDoubleSpinBox()
+        self.temp2.setObjectName("temp2")
+        self.temp2.setReadOnly(True)
+        self.temp2.setButtonSymbols(QAbstractSpinBox.ButtonSymbols.NoButtons)
+        self.temp2.setStyleSheet("background-color: lightgray; color: black;")
+        self.temp2.setDecimals(1)
+        self.temp2.setRange(0, 1000)
+        self.temp2.setValue(0)
+        self.temp2.setSuffix(" °C")
+        infoLayout.addWidget(self.temp2, 0, 3)
+
+        tempLabel2 = QLabel("Temp.")
+        tempLabel2.setObjectName("tempLabel2")
+        infoLayout.addWidget(tempLabel2, 0, 4)
+
+        massLabel1 = QLabel("Mass")
+        massLabel1.setObjectName("massLabel1")
+        infoLayout.addWidget(massLabel1, 1, 0)
+
+        self.mass1 = QDoubleSpinBox()
+        self.mass1.setObjectName("mass1")
+        self.mass1.setRange(0.01, 10000)
+        self.mass1.setDecimals(2)
+        self.mass1.setValue(10)
+        self.mass1.setSuffix(" kg")
+        infoLayout.addWidget(self.mass1, 1, 1)
+
+        self.mass2 = QDoubleSpinBox()
+        self.mass2.setObjectName("mass2")
+        self.mass2.setRange(0.01, 10000)
+        self.mass2.setDecimals(2)
+        self.mass2.setValue(10)
+        self.mass2.setSuffix(" kg")
+        infoLayout.addWidget(self.mass2, 1, 3)
+
+        massLabel2 = QLabel("Mass")
+        massLabel2.setObjectName("massLabel2")
+        infoLayout.addWidget(massLabel2, 1, 4)
+
+        capLabel1 = QLabel("H. Cap.")
+        capLabel1.setObjectName("capLabel1")
+        infoLayout.addWidget(capLabel1, 2, 0)
+
+        self.cap1 = QDoubleSpinBox()
+        self.cap1.setObjectName("cap1")
+        self.cap1.setRange(0.01, 10000)
+        self.cap1.setDecimals(2)
+        self.cap1.setValue(0.4)
+        self.cap1.setSuffix(" J/kg°C")
+        infoLayout.addWidget(self.cap1, 2, 1)
+
+        self.cap2 = QDoubleSpinBox()
+        self.cap2.setObjectName("cap2")
+        self.cap2.setRange(0.01, 10000)
+        self.cap2.setDecimals(2)
+        self.cap2.setValue(0.4)
+        self.cap2.setSuffix(" J/kg°C")
+        infoLayout.addWidget(self.cap2, 2, 3)
+
+        capLabel2 = QLabel("H. Cap.")
+        capLabel2.setObjectName("capLabel2")
+        infoLayout.addWidget(capLabel2, 2, 4)
 
 def main():
     app = QApplication(sys.argv)
