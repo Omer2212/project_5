@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 from About import AboutWindow
+from Graph import GraphWindow
 
 class HeatTransfer(QWidget):
     def __init__(self):
@@ -159,6 +160,7 @@ class HeatTransfer(QWidget):
         infoLayout.addWidget(
             self.graphs_button, 1, 2, Qt.AlignmentFlag.AlignCenter
         )
+        self.graphs_button.clicked.connect(self.open_graphs)
 
         self.mass1 = QDoubleSpinBox()
         self.mass1.setObjectName("mass1")
@@ -218,6 +220,11 @@ class HeatTransfer(QWidget):
         infoLayout.addWidget(
             self.export_button, 3, 2, Qt.AlignmentFlag.AlignCenter
         )
+
+    def open_graphs(self):
+        self.graph_window = GraphWindow(self)
+        self.graph_window.show()
+
     def open_about(self):
         self.about_window = AboutWindow()
         self.about_window.show()

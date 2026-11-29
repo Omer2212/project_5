@@ -48,7 +48,6 @@ class GraphWindow(QWidget):
         for text in legend.get_texts():
             text.set_color("white")
 
-        self.ax.grid(True, color="lightgray", alpha=0.3)
         self.mainLayout.addWidget(self.canvas)
 
 
