@@ -20,7 +20,7 @@ class HeatTransfer(QWidget):
         super().__init__()
         self.setObjectName("heat_Transfer_Window")
         self.setWindowTitle("Heat Transfer")
-        self.setMinimumSize(500, 350)
+        self.setMinimumSize(450, 350)
         self.setStyleSheet("#heat_Transfer_Window { background-color: #252433; }")
 
         self.counter = 0
@@ -36,6 +36,7 @@ class HeatTransfer(QWidget):
 
         topLayout = QHBoxLayout()
         topLayout.setObjectName("topLayout")
+        topLayout.setSpacing(0)
         self.mainLayout.addLayout(topLayout)
 
         self.slider1 = QSlider(Qt.Orientation.Vertical)
@@ -50,16 +51,17 @@ class HeatTransfer(QWidget):
         self.body1.setStyleSheet(
             "background-color: red; border: 1px solid black; border-radius: 8px;"
         )
-        topLayout.addWidget(self.body1)
+        topLayout.addWidget(self.body1, alignment=Qt.AlignmentFlag.AlignBottom)
 
         middleLayout = QVBoxLayout()
         middleLayout.setObjectName("middleLayout")
+        middleLayout.setContentsMargins(0, 0, 0, 0)
         topLayout.addLayout(middleLayout)
 
         conductivityLabel = QLabel("Conductivity")
         conductivityLabel.setObjectName("conductivityLabel")
         conductivityLabel.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        middleLayout.addWidget(conductivityLabel)
+        conductivityLabel.setFixedHeight(conductivityLabel.sizeHint().height())
 
         self.conductivity = QDoubleSpinBox()
         self.conductivity.setObjectName("conductivity")
@@ -67,13 +69,27 @@ class HeatTransfer(QWidget):
         self.conductivity.setDecimals(2)
         self.conductivity.setValue(1)
         self.conductivity.setSuffix(" J/s°C")
-        middleLayout.addWidget(self.conductivity)
+        self.conductivity.setFixedWidth(150)
+
+        middleLayout.addStretch()
+        self.connector_area = QWidget()
+        self.connector_area.setObjectName("connectorArea")
+        self.connector_area.setFixedHeight(self.body1.height())
+        connectorLayout = QVBoxLayout(self.connector_area)
+        connectorLayout.setContentsMargins(0, 0, 0, 0)
+        connectorLayout.setSpacing(6)
+        connectorLayout.addWidget(conductivityLabel)
+        connectorLayout.addWidget(
+            self.conductivity, alignment=Qt.AlignmentFlag.AlignHCenter
+        )
 
         self.bar = QLabel()
         self.bar.setObjectName("bar")
         self.bar.setFixedHeight(20)
         self.bar.setStyleSheet("background-color: gray;")
-        middleLayout.addWidget(self.bar)
+        connectorLayout.addWidget(self.bar)
+        connectorLayout.addStretch()
+        middleLayout.addWidget(self.connector_area)
 
         self.body2 = QLabel()
         self.body2.setObjectName("body2")
@@ -81,7 +97,7 @@ class HeatTransfer(QWidget):
         self.body2.setStyleSheet(
             "background-color: black; border: 1px solid black; border-radius: 8px;"
         )
-        topLayout.addWidget(self.body2)
+        topLayout.addWidget(self.body2, alignment=Qt.AlignmentFlag.AlignBottom)
 
         self.slider2 = QSlider(Qt.Orientation.Vertical)
         self.slider2.setObjectName("slider2")
