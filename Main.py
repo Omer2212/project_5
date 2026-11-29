@@ -30,8 +30,6 @@ class HeatTransfer(QWidget):
         self.t1_history = []
         self.t2_history = []
 
-        # add other needed variables
-        # initialize the timer
 
         self.setupUI()
 
@@ -46,9 +44,10 @@ class HeatTransfer(QWidget):
 
         self.slider1 = QSlider(Qt.Orientation.Vertical)
         self.slider1.setObjectName("slider1")
-        self.slider1.setRange(0, 1000)
+        self.slider1.setRange(0, 200)
         self.slider1.setValue(200)
         topLayout.addWidget(self.slider1)
+        self.slider1.valueChanged.connect(self.left_temperature_changed)
 
         self.body1 = QLabel()
         self.body1.setObjectName("body1")
@@ -106,9 +105,10 @@ class HeatTransfer(QWidget):
 
         self.slider2 = QSlider(Qt.Orientation.Vertical)
         self.slider2.setObjectName("slider2")
-        self.slider2.setRange(0, 1000)
+        self.slider2.setRange(0, 200)
         self.slider2.setValue(0)
         topLayout.addWidget(self.slider2)
+        self.slider2.valueChanged.connect(self.right_temperature_changed)
 
         infoLayout = QGridLayout()
         infoLayout.setObjectName("infoLayout")
@@ -134,7 +134,7 @@ class HeatTransfer(QWidget):
         self.temp1.setButtonSymbols(QAbstractSpinBox.ButtonSymbols.NoButtons)
         self.temp1.setStyleSheet("background-color: lightgray; color: black;")
         self.temp1.setDecimals(1)
-        self.temp1.setRange(0, 1000)
+        self.temp1.setRange(0, 200)
         self.temp1.setValue(200)
         self.temp1.setSuffix(" °C")
         infoLayout.addWidget(self.temp1, 0, 1)
@@ -145,7 +145,7 @@ class HeatTransfer(QWidget):
         self.temp2.setButtonSymbols(QAbstractSpinBox.ButtonSymbols.NoButtons)
         self.temp2.setStyleSheet("background-color: lightgray; color: black;")
         self.temp2.setDecimals(1)
-        self.temp2.setRange(0, 1000)
+        self.temp2.setRange(0, 200)
         self.temp2.setValue(0)
         self.temp2.setSuffix(" °C")
         infoLayout.addWidget(self.temp2, 0, 3)
