@@ -240,13 +240,6 @@ class HeatTransfer(QWidget):
         value = self.slider1.value()
         self.temp1.setValue(value)
         red = int(value * 255 / 200)
-        self.body1.setStyleSheet(
-            f"background-color: rgb({red}, 0, 0); border: 1px solid black; border-radius: 8px;")
-
-    def left_temperature_changed(self):
-        value = self.slider1.value()
-        self.temp1.setValue(value)
-        red = int(value * 255 / 200)
         self.body1.setStyleSheet(f"background-color: rgb({red}, 0, 0); border: 1px solid black; border-radius: 8px;")
 
     def right_temperature_changed(self):
