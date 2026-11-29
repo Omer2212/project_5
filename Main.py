@@ -1,6 +1,6 @@
 import sys
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QTimer, Qt
 from PySide6.QtWidgets import (
     QApplication,
     QAbstractSpinBox,
@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
+from Body import Body
 from About import AboutWindow
 from Graph import GraphWindow
 
@@ -28,6 +29,9 @@ class HeatTransfer(QWidget):
         self.time_history = []
         self.t1_history = []
         self.t2_history = []
+
+        # add other needed variables
+        # initialize the timer
 
         self.setupUI()
 
@@ -228,6 +232,22 @@ class HeatTransfer(QWidget):
     def open_about(self):
         self.about_window = AboutWindow()
         self.about_window.show()
+
+    def left_temperature_changed(self):
+        
+        pass
+
+    def right_temperature_changed(self):
+        
+        pass
+
+    def start_stop_button_method(self):
+        
+        pass
+
+    def timer_method(self):
+        
+        pass
 
 def main():
     app = QApplication(sys.argv)
