@@ -10,8 +10,9 @@ from PySide6.QtWidgets import (
     QPushButton,
     QVBoxLayout,
     QWidget,
+    QComboBox,
 )
-
+import os
 
 class GraphWindow(QWidget):
     def __init__(self, main_window=None):
@@ -39,21 +40,7 @@ class GraphWindow(QWidget):
         self.canvas = FigureCanvasQTAgg(self.figure)
         self.canvas.setObjectName("figureCanvas")
         self.ax = self.figure.add_subplot(111)
-        self.ax.set_facecolor("#252433")
-        self.ax.set_xlabel("Time (s)", color="white")
-        self.ax.set_ylabel("Temperature (°C)", color="white")
-        self.ax.tick_params(axis="both", colors="white")
-
-        for spine in self.ax.spines.values():
-            spine.set_color("white")
-
-        self.line1, = self.ax.plot([], [], color="red", label="Body 1")
-        self.line2, = self.ax.plot([], [], color="lightblue", label="Body 2")
-        legend = self.ax.legend()
-        legend.get_frame().set_facecolor("#252433")
-        legend.get_frame().set_edgecolor("white")
-        for text in legend.get_texts():
-            text.set_color("white")
+        self.style_graph()
 
         self.mainLayout.addWidget(self.canvas)
 
@@ -77,6 +64,26 @@ class GraphWindow(QWidget):
         self.export_button.setFixedSize(80, 30)
         buttonLayout.addWidget(self.export_button)
 
+        self.plot_button.clicked.connect(self.plot_graph)
+        self.clear_button.clicked.connect(self.clear_graph)
+        self.export_button.clicked.connect(self.export_csv)
+
+    def plot_graph(self):
+        choice = self.body_select.currentText()
+
+        if choice == "Body 1":
+            self.ax.plot(self.main_window.time_history, self.main_window.t1_history, color="red", label="Body 1")
+        elif choice == "Body 2":
+            self.ax.plot(self.main_window.time_history, self.main_window.t2_history, color="lightblue", label="Body 2")
+        else:
+            self.ax.plot(self.main_window.time_history, self.main_window.t1_history, color="red", label="Body 1")
+            self.ax.plot(self.main_window.time_history, self.main_window.t2_history, color="lightblue", label="Body 2")
+
+        self.ax.legend()
+        self.canvas.draw()
+
+
+
     def draw_graphs(self):
         self.line1.set_data(
             self.main_window.time_history, self.main_window.t1_history
@@ -95,6 +102,14 @@ class GraphWindow(QWidget):
         self.ax.autoscale_view()
         self.canvas.draw_idle()
 
+    def style_graph(self):
+        self.ax.set_facecolor("#252433")
+        self.ax.set_xlabel("Time (s)", color="white")
+        self.ax.set_ylabel("Temperature (°C)", color="white")
+        self.ax.tick_params(axis="both", colors="white")
+
+        for spine in self.ax.spines.values():
+            spine.set_color("white")
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
