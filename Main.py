@@ -23,6 +23,10 @@ class HeatTransfer(QWidget):
         self.setMinimumSize(500, 350)
         self.setStyleSheet("#heat_Transfer_Window { background-color: #252433; }")
 
+        self.counter = 0
+        self.time_history = []
+        self.t1_history = []
+        self.t2_history = []
 
         self.setupUI()
 
