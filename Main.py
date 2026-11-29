@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
-
+from About import AboutWindow
 
 class HeatTransfer(QWidget):
     def __init__(self):
@@ -188,8 +188,9 @@ class HeatTransfer(QWidget):
         self.about_button.setObjectName("about_button")
         self.about_button.setFixedSize(80, 30)
         infoLayout.addWidget(
-            self.about_button, 2, 2, Qt.AlignmentFlag.AlignCenter
-        )
+            self.about_button, 2, 2, Qt.AlignmentFlag.AlignCenter)
+        self.about_button.clicked.connect(self.open_about)
+
 
         self.cap1 = QDoubleSpinBox()
         self.cap1.setObjectName("cap1")
@@ -217,6 +218,9 @@ class HeatTransfer(QWidget):
         infoLayout.addWidget(
             self.export_button, 3, 2, Qt.AlignmentFlag.AlignCenter
         )
+    def open_about(self):
+        self.about_window = AboutWindow()
+        self.about_window.show()
 
 def main():
     app = QApplication(sys.argv)
