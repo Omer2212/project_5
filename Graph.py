@@ -47,7 +47,7 @@ class GraphWindow(QWidget):
         buttonLayout = QHBoxLayout()
         buttonLayout.setObjectName("buttonLayout")
         self.mainLayout.addLayout(buttonLayout)
-        
+
         self.body_label = QLabel("Body:")
         self.body_label.setStyleSheet("color: white;")
         buttonLayout.addWidget(self.body_label)
@@ -57,15 +57,12 @@ class GraphWindow(QWidget):
         self.body_select.addItems(["Body 1", "Body 2", "Both"])
         buttonLayout.addWidget(self.body_select)
 
-        self.draw_button = QPushButton("Draw")
-        self.draw_button.setObjectName("drawButton")
-        self.draw_button.setEnabled(self.main_window is not None)
-        self.draw_button.clicked.connect(self.draw_graphs)
-        buttonLayout.addWidget(self.draw_button)
+        self.plot_button = QPushButton("Plot")
+        self.plot_button.setObjectName("plotButton")
+        buttonLayout.addWidget(self.plot_button)
 
         self.clear_button = QPushButton("Clear")
         self.clear_button.setObjectName("clearButton")
-        self.clear_button.clicked.connect(self.clear_graphs)
         buttonLayout.addWidget(self.clear_button)
 
         self.export_button = QPushButton("Export")
@@ -91,25 +88,23 @@ class GraphWindow(QWidget):
         self.ax.legend()
         self.canvas.draw()
 
+    def clear_graph(self):
+        self.ax.clear()
+        self.style_graph()
+        self.canvas.draw()
 
+    def export_csv(self):
+        file = open("heat_transfer_data.csv", "w")
+        file.write("Time (s),Temperature 1 (C),Temperature 2 (C)\n")
 
-    def draw_graphs(self):
-        self.line1.set_data(
-            self.main_window.time_history, self.main_window.t1_history
-        )
-        self.line2.set_data(
-            self.main_window.time_history, self.main_window.t2_history
-        )
-        self.ax.relim()
-        self.ax.autoscale_view()
-        self.canvas.draw_idle()
+        for i in range(len(self.main_window.time_history)):
+            time = self.main_window.time_history[i]
+            t1 = self.main_window.t1_history[i]
+            t2 = self.main_window.t2_history[i]
+            file.write(f"{time},{t1},{t2}\n")
 
-    def clear_graphs(self):
-        self.line1.set_data([], [])
-        self.line2.set_data([], [])
-        self.ax.relim()
-        self.ax.autoscale_view()
-        self.canvas.draw_idle()
+        file.close()
+        os.startfile("heat_transfer_data.csv")
 
     def style_graph(self):
         self.ax.set_facecolor("#252433")
