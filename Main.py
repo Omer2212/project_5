@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (
     QGridLayout,
     QHBoxLayout,
     QLabel,
+    QPushButton,
     QSlider,
     QVBoxLayout,
     QWidget,
@@ -93,6 +94,15 @@ class HeatTransfer(QWidget):
         tempLabel1.setObjectName("tempLabel1")
         infoLayout.addWidget(tempLabel1, 0, 0)
 
+        self.start_button = QPushButton("Start")
+        self.start_button.setObjectName("start_button")
+        self.start_button.setCheckable(True)
+        self.start_button.setFixedSize(80, 30)
+        self.start_button.setStyleSheet("color: green;")
+        infoLayout.addWidget(
+            self.start_button, 0, 2, Qt.AlignmentFlag.AlignCenter
+        )
+
         self.temp1 = QDoubleSpinBox()
         self.temp1.setObjectName("temp1")
         self.temp1.setReadOnly(True)
@@ -123,6 +133,13 @@ class HeatTransfer(QWidget):
         massLabel1.setObjectName("massLabel1")
         infoLayout.addWidget(massLabel1, 1, 0)
 
+        self.graphs_button = QPushButton("Graphs")
+        self.graphs_button.setObjectName("graphs_button")
+        self.graphs_button.setFixedSize(80, 30)
+        infoLayout.addWidget(
+            self.graphs_button, 1, 2, Qt.AlignmentFlag.AlignCenter
+        )
+
         self.mass1 = QDoubleSpinBox()
         self.mass1.setObjectName("mass1")
         self.mass1.setRange(0.01, 10000)
@@ -146,6 +163,13 @@ class HeatTransfer(QWidget):
         capLabel1 = QLabel("H. Cap.")
         capLabel1.setObjectName("capLabel1")
         infoLayout.addWidget(capLabel1, 2, 0)
+
+        self.about_button = QPushButton("About")
+        self.about_button.setObjectName("about_button")
+        self.about_button.setFixedSize(80, 30)
+        infoLayout.addWidget(
+            self.about_button, 2, 2, Qt.AlignmentFlag.AlignCenter
+        )
 
         self.cap1 = QDoubleSpinBox()
         self.cap1.setObjectName("cap1")
