@@ -72,6 +72,11 @@ class GraphWindow(QWidget):
         self.clear_button.clicked.connect(self.clear_graphs)
         buttonLayout.addWidget(self.clear_button)
 
+        self.export_button = QPushButton("Export")
+        self.export_button.setObjectName("export_button")
+        self.export_button.setFixedSize(80, 30)
+        buttonLayout.addWidget(self.export_button)
+
     def draw_graphs(self):
         self.line1.set_data(
             self.main_window.time_history, self.main_window.t1_history
