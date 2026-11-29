@@ -35,7 +35,7 @@ class HeatTransfer(QWidget):
         self.dt = 0.01
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.timer_method)
-        
+
         self.setupUI()
 
     def setupUI(self):
@@ -132,6 +132,7 @@ class HeatTransfer(QWidget):
         infoLayout.addWidget(
             self.start_button, 0, 2, Qt.AlignmentFlag.AlignCenter
         )
+        self.start_button.toggled.connect(self.start_stop_button_method)
 
         self.temp1 = QDoubleSpinBox()
         self.temp1.setObjectName("temp1")
@@ -258,8 +259,20 @@ class HeatTransfer(QWidget):
         self.body2.setStyleSheet(f"background-color: rgb({red}, 0, 0); border: 1px solid black; border-radius: 8px;")
 
     def start_stop_button_method(self):
-        
-        pass
+        if self.start_button.isChecked():
+            self.b1 = Body(self.mass1.value(), self.cap1.value(), self.temp1.value())
+            self.b2 = Body(self.mass2.value(), self.cap2.value(), self.temp2.value())
+
+            self.counter = 0
+            self.time_history = []
+            self.t1_history = []
+            self.t2_history = []
+
+            self.start_button.setText("Stop")
+            self.timer.start(10)
+        else:
+            self.timer.stop()
+            self.start_button.setText("Start")
 
     def timer_method(self):
         
